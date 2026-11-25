@@ -7,6 +7,9 @@ import { FilterBar } from "@/components/ui/FilterBar";
 import { Icon } from "@/components/ui/Icon";
 import { categories, projectHref, projects, projectsIn, type Category, type Project } from "@/content/projects";
 import { workPage, type WorkPageFilter } from "@/content/work";
+import { workReels } from "@/content/work-reels";
+import { caseStudyAsset } from "@/lib/case-study-asset";
+import { ProgramFeed } from "./ProgramFeed";
 import { icons } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 
@@ -166,16 +169,22 @@ function Monitor({
 
       {/* Screen */}
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-surface-1 lg:aspect-video">
-        <Image
-          key={project.slug}
-          src={project.image}
-          alt={`${project.title} on a laptop`}
-          width={2016}
-          height={1270}
-          sizes="(min-width: 1024px) 860px, 100vw"
-          priority={index === 0}
-          className="absolute inset-0 m-auto h-auto w-[90%] animate-fade-swap lg:w-[84%]"
-        />
+        {workReels[project.slug] ? (
+          <div key={project.slug} className="absolute inset-0 animate-fade-swap">
+            <ProgramFeed frames={workReels[project.slug]!} title={project.title} startSeconds={index * 4} />
+          </div>
+        ) : (
+          <Image
+            key={project.slug}
+            src={project.image}
+            alt={`${project.title} on a laptop`}
+            width={2016}
+            height={1270}
+            sizes="(min-width: 1024px) 860px, 100vw"
+            priority={index === 0}
+            className="absolute inset-0 m-auto h-auto w-[90%] animate-fade-swap lg:w-[84%]"
+          />
+        )}
         {/* Showreel progress — one fill per clip. */}
         {playing && (
           <span
@@ -370,14 +379,25 @@ function MobileBin({
                         )}
                       >
                         <span className="relative h-12 w-[76px] shrink-0 overflow-hidden rounded-[8px] bg-surface-1">
-                          <Image
-                            src={p.image}
-                            alt=""
-                            width={2016}
-                            height={1270}
-                            sizes="76px"
-                            className="absolute inset-0 m-auto h-auto w-[92%]"
-                          />
+                          {workReels[p.slug] ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={caseStudyAsset(workReels[p.slug]![0])}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="absolute inset-0 size-full object-cover object-top"
+                            />
+                          ) : (
+                            <Image
+                              src={p.image}
+                              alt=""
+                              width={2016}
+                              height={1270}
+                              sizes="76px"
+                              className="absolute inset-0 m-auto h-auto w-[92%]"
+                            />
+                          )}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-1">
                           <span className="type-ui-strong-s">{p.title}</span>
