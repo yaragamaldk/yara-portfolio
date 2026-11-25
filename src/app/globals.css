@@ -1,0 +1,1394 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — mirrored 1:1 from the Figma variables
+   (Yara Gamal — Portfolio › Website v2). Change a value here and it updates
+   every component that uses the matching Tailwind class.
+
+   Figma variable          →  Tailwind class example
+   bg/page                 →  bg-page
+   bg/sunken               →  bg-sunken
+   surface/1 · 2 · 3       →  bg-surface-1 · bg-surface-2 · bg-surface-3
+   color/neutral-250       →  bg-nav
+   border/default · subtle →  border-line · border-line-subtle
+   text/primary            →  text-fg
+   text/secondary          →  text-fg-muted
+   text/tertiary           →  text-fg-subtle
+   text/on-accent          →  text-on-accent
+   accent/primary          →  bg-accent · text-accent
+   accent/secondary        →  bg-accent-2
+   ========================================================================== */
+@theme {
+  /* Colour */
+  --color-page: #0a0a0a;
+  --color-sunken: #0d0d0d;
+  --color-surface-1: #121212;
+  --color-surface-2: #1c1c1b;
+  --color-surface-3: #292926;
+  --color-nav: #161616;
+  --color-nav-line: transparent;
+  --color-nav-active: #fff642;
+  --color-line: #292926;
+  --color-line-subtle: #262624;
+  --color-fg: #f5f5f0;
+  --color-fg-muted: #9e9e94;
+  --color-fg-subtle: #6b6b69;
+  --color-on-accent: #0a0a0a;
+  --color-accent: #fff642;
+  --color-accent-hover: #fffa8a;
+  --color-accent-2: #9e8cff;
+  --color-rec: #ff4d40;
+  --color-fade: #090909;
+
+  /* Type families (self-hosted via @fontsource, see src/app/layout.tsx) */
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-note: "Caveat", cursive;
+  --font-arabic: "Cairo", sans-serif;
+
+  /* Radius */
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-nav: 48px;
+  --radius-pill: 100px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-rec: rec-blink 1.6s steps(1, end) infinite;
+  --animate-scroll-hint: scroll-hint 1.8s var(--ease-out-soft) infinite;
+  --animate-icon-float: icon-float 1.8s ease-in-out infinite;
+
+  /* Button icons bob gently while hovered. */
+  @keyframes icon-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(var(--marquee-shift));
+    }
+  }
+  @keyframes rec-blink {
+    0%,
+    60% {
+      opacity: 1;
+    }
+    61%,
+    100% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes scroll-hint {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(4px);
+      opacity: 0.6;
+    }
+  }
+}
+
+/* ==========================================================================
+   Text styles — one utility per Figma text style.
+   ========================================================================== */
+/* Display/Anton 150 — page titles (Work, About…) */
+@utility type-display-2xl {
+  font-family: var(--font-display);
+  font-size: 150px;
+  line-height: 152px;
+}
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: 130px;
+  line-height: 124px;
+}
+@utility type-display-l {
+  font-family: var(--font-display);
+  font-size: 88px;
+  line-height: 88px;
+}
+/* Display/Anton 120 — the Contact page title */
+@utility type-display-120 {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 116px;
+}
+/* Display/Anton 106 — the About page "HI, I'M YARA." */
+@utility type-display-106 {
+  font-family: var(--font-display);
+  font-size: 106px;
+  line-height: 108px;
+}
+/* Display/M — About page section titles */
+@utility type-display-m {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 72px;
+}
+@utility type-display-s {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 64px;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 72px;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 60px;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 48px;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 40px;
+}
+@utility type-h5 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 36px;
+}
+@utility type-h6 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+}
+
+/* Label/Button · Label/Button S */
+@utility type-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+}
+@utility type-label-s {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* Mono/M · Mono/S */
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+}
+@utility type-mono-s {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* Body/L · Body/M · Body/S */
+@utility type-body-l {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 32px;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+}
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* UI styles */
+@utility type-ui-m {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@utility type-ui-s {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+}
+@utility type-ui-xs {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+@utility type-ui-strong-l {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.4;
+}
+@utility type-ui-strong-m {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@utility type-ui-strong-s {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16px;
+}
+@utility type-ui-strong-xs {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Note/L · Note/S (mobile) · Note/3XL — the handwritten Caveat voice */
+@utility type-note {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 28px;
+}
+@utility type-note-s {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 20px;
+}
+/* Note/XL · Note/2XL — the About page subtitles */
+@utility type-note-xl {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 36px;
+}
+@utility type-note-2xl {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 48px;
+}
+@utility type-note-3xl {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 64px;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+/* 1024px content column — 208px gutters at the 1440 design width, 20px on mobile. */
+@utility container-page {
+  width: 100%;
+  max-width: calc(1024px + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Vertical rhythm shared by every content section: 80px mobile → 120px desktop. */
+/* Homepage sections: 56px on phones & tablets (Figma 01 — Home mobile), 120px from 1024px. */
+@utility section-y-tight {
+  padding-block: 56px;
+  @media (width >= 64rem) {
+    padding-block: 120px;
+  }
+}
+
+@utility section-y {
+  padding-block: 80px;
+  @media (width >= 64rem) {
+    padding-block: 120px;
+  }
+}
+
+/* Horizontal scroller used on mobile (filters, sectors, story timeline). */
+@utility scroller-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-page);
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Scroll reveal — see src/components/ui/RevealObserver.tsx.
+   Content stays visible without JS; the hidden state only applies once the
+   observer has booted and marked <html> as ready.
+   ========================================================================== */
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal] {
+  transition:
+    opacity 900ms var(--ease-out-soft),
+    transform 900ms var(--ease-out-soft);
+}
+
+/* Tab / readout content swap (Figma: Smart animate 300ms ease-out). */
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility animate-fade-swap {
+  animation: fade-swap 450ms var(--ease-out-soft) both;
+}
+
+/* Work page showreel: the yellow bar under the monitor fills once per clip. */
+@keyframes clip-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@utility animate-clip-progress {
+  animation: clip-progress var(--clip-duration, 3500ms) linear both;
+}
+
+/* ==========================================================================
+   Site-wide "You" cursor — see src/components/layout/SiteCursor.tsx.
+   Only on mouse / trackpad devices; text fields keep the system I-beam.
+   ========================================================================== */
+.you-cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.has-you-cursor,
+  html.has-you-cursor * {
+    cursor: none !important;
+  }
+  html.has-you-cursor
+    :is(
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+      textarea,
+      [contenteditable="true"]
+    ) {
+    cursor: text !important;
+  }
+  .you-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 150ms ease-out;
+  }
+}
+.you-cursor[data-visible="false"],
+.you-cursor[data-state="text"] {
+  opacity: 0;
+}
+.you-cursor__body {
+  position: relative;
+  /* Real box so the arrow image isn't squeezed by img { max-width: 100% }. */
+  width: 80px;
+  height: 52px;
+  transform-origin: 0 0;
+  transition: transform 200ms var(--ease-out-soft);
+}
+/* Over anything clickable the cursor grows a touch (the label stays purple so it
+   never disappears on the yellow buttons and bands); it dips on press. */
+.you-cursor[data-state="link"] .you-cursor__body {
+  transform: scale(1.1);
+}
+.you-cursor[data-pressed="true"] .you-cursor__body {
+  transform: scale(0.88);
+}
+.you-cursor__label {
+  background: var(--color-accent-2);
+}
+/* The hero's resting "You" cursor steps aside while the live one is active. */
+html.has-you-cursor [data-hero-you] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Case-study worlds — each case study "flips into" its project's brand.
+   The cs-* tokens are the project palette (defaults = Subrate); a world
+   wrapper ([data-world]) also re-points the site accent so the Nav and
+   buttons inside it speak the project's colour.
+   ========================================================================== */
+@theme {
+  --color-cs-page: #000000;
+  --color-cs-surface: #121212;
+  --color-cs-surface-2: #1c1c1b;
+  --color-cs-surface-3: #161616;
+  --color-cs-line: #262624;
+  --color-cs-line-2: #292926;
+  --color-cs-fg: #ffffff;
+  --color-cs-muted: #8f8f8f;
+  --color-cs-silver: #bbbbbb;
+  --color-cs-accent: #ecf884;
+  --color-cs-accent-soft: #f9fdd6;
+  --color-cs-accent-ink: #6c7807;
+  --color-cs-accent-deep: #1f2410;
+  --color-cs-panel: #ededed;
+  --color-cs-card: #ffffff;
+  --color-cs-tint: #f7f7f7;
+  --color-cs-ink: #0a0a0a;
+  --color-cs-body: #424242;
+  --color-cs-grey: #626262;
+  --color-cs-grey-3: #d2d2d2;
+  --color-cs-dark: #2e2e2e;
+  --color-cs-red: #eb3d3d;
+  --color-cs-red-deep: #d92d20;
+  --color-cs-red-soft: #fde8e8;
+  --color-cs-purple: #5a48f5;
+  --color-cs-purple-soft: #edebfe;
+  --color-cs-green: #1cc03d;
+  --color-cs-green-soft: #e4fbe9;
+  --color-cs-amber: #b98a12;
+  --color-cs-pink: #c02fb4;
+  --color-cs-pink-soft: #feebfc;
+
+  /* Normalidad Wide (Subrate's heading face) isn't licensed for web use here —
+     Archivo at its widest, bold, is the closest open match. */
+  --font-cs-wide: "Archivo Variable", "Archivo", "Arial Black", sans-serif;
+  --font-cs-arabic: "Almarai", "Cairo", sans-serif;
+}
+
+[data-world="subrate"] {
+  --color-nav-active: #ecf884;
+  --color-page: #000000;
+  --color-nav: #121212;
+  --color-accent: #ecf884;
+  --color-accent-hover: #f4fbb6;
+  background-color: var(--color-cs-page);
+}
+
+/* The government platform's world (light: paper, olive, espresso) — Figma 2052:25829. */
+@theme {
+  --color-gv-page: #f5f5f0;
+  --color-gv-card: #ffffff;
+  --color-gv-line: #e8e6d6;
+  --color-gv-gold-50: #f1f0e5;
+  --color-gv-gold-200: #d5d0b0;
+  --color-gv-gold-400: #aaa261;
+  --color-gv-gold: #938a4d;
+  --color-gv-gold-600: #766e3e;
+  --color-gv-gold-ink: #736e40;
+  --color-gv-ink: #3b371f;
+  --color-gv-body: #424242;
+  --font-zain: "Zain", "Cairo", sans-serif;
+}
+
+[data-world="gov"] {
+  --color-nav-active: #938a4d;
+  --color-page: #f5f5f0;
+  --color-nav: #ffffff;
+  --color-nav-line: #e8e6d6;
+  --color-fg: #3b371f;
+  --color-accent: #938a4d;
+  --color-accent-hover: #766e3e;
+  --color-on-accent: #ffffff;
+  background-color: var(--color-gv-page);
+}
+
+/* Sharedrobe's world (light: mint paper, pine, sea green, neon lime) — Figma 2051:22092. */
+@theme {
+  --color-sd-page: #fafcf5;
+  --color-sd-card: #ffffff;
+  --color-sd-line: #e3ebcf;
+  --color-sd-pine: #003329;
+  --color-sd-sea: #008066;
+  --color-sd-lime: #d8fd7a;
+  --color-sd-lime-soft: #ecf9bf;
+  --color-sd-lime-ink: #334405;
+  --color-sd-purple: #848be1;
+  --color-sd-purple-soft: #e9eafa;
+  --color-sd-purple-line: #c8cbf2;
+  --color-sd-purple-ink: #2a34ac;
+  --color-sd-amber-soft: #fcf1d4;
+  --color-sd-amber-ink: #8a6400;
+  --color-sd-red-soft: #fad1d1;
+  --color-sd-red-ink: #9b1010;
+  --color-sd-body: #5c6375;
+  --color-sd-ink: #141925;
+  --color-sd-mist: #c7d9d2;
+}
+
+[data-world="sharedrobe"] {
+  --color-nav-active: #008066;
+  --color-page: #fafcf5;
+  --color-nav: #ffffff;
+  --color-nav-line: #e3ebcf;
+  --color-fg: #003329;
+  --color-accent: #003329;
+  --color-accent-hover: #00473a;
+  --color-on-accent: #d8fd7a;
+  background-color: var(--color-sd-page);
+}
+
+/* Sharedrobe headings (Normalidad Wide Bold → Archivo at its widest, as for Subrate). */
+@utility type-sd-h1 {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 28px;
+  line-height: 34px;
+  @media (width >= 64rem) {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+@utility type-sd-key {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 19px;
+  line-height: 26px;
+  @media (width >= 64rem) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+@utility type-sd-h3 {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 18px;
+  line-height: 26px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+@utility type-sd-lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+/* PROJECX's world (dark, lime, { braces }) — Figma 2050:21229. */
+@theme {
+  --color-px-page: #0a0a0a;
+  --color-px-card: #151515;
+  --color-px-line: #1f1f1f;
+  --color-px-line-2: #444444;
+  --color-px-head: #1c1c1b;
+  --color-px-lime: #c8f31b;
+  --color-px-lime-sub: #232b02;
+  --color-px-lime-ink: #455604;
+  --color-px-lime-text: #daf767;
+  --color-px-body: #b4b4b4;
+  --color-px-muted: #8f8f8f;
+  --color-px-paper-body: #444444;
+  --color-px-paper-muted: #6b6b69;
+  /* Nebulica (PROJECX's face) isn't licensed for web use here — Space Grotesk is the closest open match. */
+  --font-px: "Space Grotesk", "Montserrat", sans-serif;
+}
+
+[data-world="projecx"] {
+  --color-nav-active: #c8f31b;
+  --color-page: #0a0a0a;
+  --color-nav: #151515;
+  --color-accent: #c8f31b;
+  --color-accent-hover: #d9f75f;
+  --color-on-accent: #0a0a0a;
+  background-color: var(--color-px-page);
+}
+
+@utility font-px {
+  font-family: var(--font-px);
+}
+@utility type-px-h1 {
+  font-family: var(--font-px);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+  @media (width >= 64rem) {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+@utility type-px-key {
+  font-family: var(--font-px);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+@utility type-px-eyebrow {
+  font-family: var(--font-px);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility type-px-lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+/* Miran Hills' world (cream, navy, coastal blue; NORD Light) — Figma 2052:24877. */
+@theme {
+  --color-mh-page: #fff8f0;
+  --color-mh-card: #ffffff;
+  --color-mh-line: #e8e8e8;
+  --color-mh-navy: #17222f;
+  --color-mh-blue: #5882af;
+  --color-mh-blue-light: #d5e0eb;
+  --color-mh-blue-mid: #abc1d7;
+  --color-mh-blue-dark: #2d455e;
+  --color-mh-body: #424242;
+  /* Mr. Home's world (white, charcoal, one yellow marker; Helony) — Figma 2060:5964. */
+  --color-mr-page: #ffffff;
+  --color-mr-card: #fafafa;
+  --color-mr-ink: #262624;
+  --color-mr-yellow: #e9c91c;
+  --color-mr-marker: #f4e48d;
+  --color-mr-yellow-soft: #fbf6d9;
+  --color-mr-body: #626262;
+  --color-mr-muted: #8f8f8f;
+  --color-mr-silver: #bbbbbb;
+  --color-mr-line: #e8e8e8;
+}
+
+[data-world="miran-hills"] {
+  --color-nav-active: #5882af;
+  --color-page: #fff8f0;
+  --color-nav: #ffffff;
+  --color-nav-line: #e8e8e8;
+  --color-fg: #17222f;
+  --color-accent: #17222f;
+  --color-accent-hover: #2d455e;
+  --color-on-accent: #fff8f0;
+  background-color: var(--color-mh-page);
+}
+[data-world="mr-home"] {
+  --color-nav-active: #9f880f;
+  --color-page: #ffffff;
+  --color-nav: #ffffff;
+  --color-nav-line: #e8e8e8;
+  --color-fg: #262624;
+  --color-accent: #e9c91c;
+  --color-accent-hover: #f0db68;
+  --color-on-accent: #262624;
+  background-color: var(--color-mr-page);
+}
+
+/* NORD Light (Miran Hills) and Helony (Mr. Home) aren't licensed for the web here —
+   Archivo's variable width stands in: wide + light for NORD, a little wide for Helony. */
+@utility font-nord {
+  font-family: var(--font-cs-wide);
+  font-weight: 300;
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+@utility font-helony {
+  font-family: var(--font-cs-wide);
+  font-weight: 400;
+  font-stretch: 112%;
+}
+
+/* Layered (cream, burgundy, pink, butter; Brodaers Round) — Figma 2032:7302.
+   Polo Avenue (ivory, ink, one red; Montserrat Light) — Figma 2053:26751.
+   DiNova (white, black, a little beige; Isidora Sans) — Figma 2060:6488. */
+@theme {
+  --color-ly-page: #fef7e8;
+  --color-ly-card: #ffffff;
+  --color-ly-burgundy: #6e142a;
+  --color-ly-wine: #5c1123;
+  --color-ly-red: #a41e3e;
+  --color-ly-pink: #fbd2d3;
+  --color-ly-rose: #f48486;
+  --color-ly-butter: #f7d175;
+  --color-ly-butter-soft: #fcecc5;
+  --color-ly-gold: #8a6408;
+  --color-ly-line: #f1e3d3;
+  --color-po-page: #faf9f7;
+  --color-po-card: #ffffff;
+  --color-po-ink: #1c1c1b;
+  --color-po-body: #4a4542;
+  --color-po-muted: #8a8580;
+  --color-po-silver: #b0aca8;
+  --color-po-red: #ef4b37;
+  --color-po-blush: #fbe9e7;
+  --color-po-line: #e0ddd8;
+  --color-dn-page: #ffffff;
+  --color-dn-black: #060505;
+  --color-dn-beige: #f3f1ef;
+  --color-dn-body: #4a4244;
+  --color-dn-muted: #97898d;
+  --color-dn-silver: #b9b1b3;
+  --font-lilita: "Lilita One", "Montserrat", sans-serif;
+  --font-urbanist: "Urbanist", "Montserrat", sans-serif;
+}
+@utility font-brodaers {
+  font-family: var(--font-lilita);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+@utility font-isidora {
+  font-family: var(--font-urbanist);
+}
+
+[data-world="layered"] {
+  --color-nav-active: #f7d175;
+  --color-page: #fef7e8;
+  --color-nav: #6e142a;
+  --color-nav-line: transparent;
+  --color-fg: #fbd2d3;
+  --color-accent: #fbd2d3;
+  --color-accent-hover: #fde4e4;
+  --color-on-accent: #6e142a;
+  background-color: var(--color-ly-page);
+}
+[data-world="polo-avenue"] {
+  --color-nav-active: #ef4b37;
+  --color-page: #faf9f7;
+  --color-nav: #ffffff;
+  --color-nav-line: #e0ddd8;
+  --color-fg: #1c1c1b;
+  --color-accent: #1c1c1b;
+  --color-accent-hover: #4a4542;
+  --color-on-accent: #ffffff;
+  background-color: var(--color-po-page);
+}
+[data-world="dinova"] {
+  --color-nav-active: #060505;
+  --color-page: #ffffff;
+  --color-nav: #ffffff;
+  --color-nav-line: #e6e3e0;
+  --color-fg: #060505;
+  --color-accent: #060505;
+  --color-accent-hover: #4a4244;
+  --color-on-accent: #ffffff;
+  background-color: var(--color-dn-page);
+}
+
+
+/* Flow case studies (drawn from Figma auto-layout): world tokens for the nav. */
+[data-world="amlakone"] {
+  --color-nav-active: #2769b8;
+  --color-page: #f7f7f7;
+  --color-nav: #ffffff;
+  --color-nav-line: #e6eaf0;
+  --color-fg: #184172;
+  --color-accent: #2769b8;
+  --color-accent-hover: #1d4e89;
+  --color-on-accent: #ffffff;
+  background-color: #f7f7f7;
+}
+[data-world="hse-solar"] {
+  --color-nav-active: #f47021;
+  --color-page: #020907;
+  --color-nav: #0b1411;
+  --color-nav-line: #24302a;
+  --color-fg: #eaebda;
+  --color-accent: #f47021;
+  --color-accent-hover: #f68a45;
+  --color-on-accent: #020907;
+  background-color: #020907;
+}
+[data-world="nile-fresh"] {
+  --color-nav-active: #006147;
+  --color-page: #fdfbfb;
+  --color-nav: #ffffff;
+  --color-nav-line: #e1e0df;
+  --color-fg: #1c1c1b;
+  --color-accent: #caff08;
+  --color-accent-hover: #d8ff4d;
+  --color-on-accent: #00412f;
+  background-color: #fdfbfb;
+}
+[data-world="petzania"] {
+  --color-nav-active: #f65d00;
+  --color-page: #fdfaf7;
+  --color-nav: #ffffff;
+  --color-nav-line: #e8e6d6;
+  --color-fg: #85522b;
+  --color-accent: #f65d00;
+  --color-accent-hover: #ff7a26;
+  --color-on-accent: #ffffff;
+  background-color: #fdfaf7;
+}
+[data-world="doro"] {
+  --color-nav-active: #3a5b48;
+  --color-page: #ecdece;
+  --color-nav: #f6efe7;
+  --color-nav-line: #d9bd9e;
+  --color-fg: #1e2f25;
+  --color-accent: #3a5b48;
+  --color-accent-hover: #4a7059;
+  --color-on-accent: #f6efe7;
+  background-color: #ecdece;
+}
+[data-world="revenyu"] {
+  --color-nav-active: #f7931e;
+  --color-page: #f7fdfb;
+  --color-nav: #00291f;
+  --color-nav-line: #00291f;
+  --color-fg: #eefcf8;
+  --color-accent: #00cc99;
+  --color-accent-hover: #00aa80;
+  --color-on-accent: #eefcf8;
+  background-color: #f7fdfb;
+}
+[data-world="esproses"] {
+  --color-nav-active: #b68857;
+  --color-page: #ede2d6;
+  --color-nav: #f3ece4;
+  --color-nav-line: #e7d8c8;
+  --color-fg: #3c312a;
+  --color-accent: #3c312a;
+  --color-accent-hover: #4b3721;
+  --color-on-accent: #f3ece4;
+  background-color: #ede2d6;
+}
+[data-world="jet"] {
+  --color-nav-active: #fd7135;
+  --color-page: #ffffff;
+  --color-nav: #ffffff;
+  --color-nav-line: #aee6fe;
+  --color-fg: #013d58;
+  --color-accent: #35c1fd;
+  --color-accent-hover: #0cb4fd;
+  --color-on-accent: #ffffff;
+  background-color: #ffffff;
+}
+[data-world="kidzonet"] {
+  --color-nav-active: #0c75ff;
+  --color-page: #ffffff;
+  --color-nav: #ffffff;
+  --color-nav-line: #e0e4ea;
+  --color-fg: #002049;
+  --color-accent: #0c75ff;
+  --color-accent-hover: #0a63d9;
+  --color-on-accent: #ffffff;
+  background-color: #ffffff;
+}
+[data-world="qaws"] {
+  --color-nav-active: #35707d;
+  --color-page: #f4f6f7;
+  --color-nav: #ffffff;
+  --color-nav-line: #dbdbdb;
+  --color-fg: #12252a;
+  --color-accent: #35707d;
+  --color-accent-hover: #2a5a64;
+  --color-on-accent: #ffffff;
+  background-color: #f4f6f7;
+}
+/* Flow rows: wide Figma rows stack (or pair up) on small screens. */
+@media (width < 48rem) {
+  .fl-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .fl-stack > * {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .fl-grid2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start !important;
+  }
+  .fl-grid2 > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+/* Back to Yara's studio inside a light world (e.g. the mobile menu). */
+[data-world="studio"] {
+  --color-nav-active: #fff642;
+  --color-page: #0a0a0a;
+  --color-nav: #161616;
+  --color-nav-line: transparent;
+  --color-fg: #f5f5f0;
+  --color-on-accent: #0a0a0a;
+  --color-accent: #fff642;
+  --color-accent-hover: #fffa8a;
+}
+
+/* Government platform type (Zain: one face for Arabic and English). */
+@utility font-zain {
+  font-family: var(--font-zain);
+}
+@utility type-gv-eyebrow {
+  font-family: var(--font-zain);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility type-gv-h1 {
+  font-family: var(--font-zain);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 36px;
+  @media (width >= 64rem) {
+    font-size: 48px;
+    line-height: 52px;
+  }
+}
+@utility type-gv-key {
+  font-family: var(--font-zain);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+@utility type-gv-h3 {
+  font-family: var(--font-zain);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 24px;
+  }
+}
+@utility type-gv-lead {
+  font-family: var(--font-zain);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+@utility type-gv-body {
+  font-family: var(--font-zain);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 28px;
+}
+@utility type-gv-label {
+  font-family: var(--font-zain);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 28px;
+}
+@utility type-gv-caption {
+  font-family: var(--font-zain);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 28px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+  }
+}
+@utility type-gv-tag {
+  font-family: var(--font-zain);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+@utility font-cs-wide {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+}
+/* Case-study headings (Subrate/Heading · Normalidad Wide Bold) */
+@utility type-cs-h1 {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 24px;
+  line-height: 32px;
+  @media (width >= 64rem) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+@utility type-cs-h3 {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 18px;
+  line-height: 26px;
+  @media (width >= 64rem) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+@utility type-cs-h4 {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 16px;
+  line-height: 20px;
+}
+@utility type-cs-exit {
+  font-family: var(--font-cs-wide);
+  font-weight: 700;
+  font-stretch: 125%;
+  font-size: 18px;
+  line-height: 24px;
+  @media (width >= 64rem) {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+/* World transition overlay (components/layout/WorldTransition.tsx). */
+@keyframes world-cover {
+  from {
+    clip-path: inset(100% 0 0 0 round 48px 48px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+@keyframes world-reveal {
+  from {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0 round 0 0 48px 48px);
+  }
+}
+@keyframes world-mark {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes world-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Painted before first paint while a world curtain is still down (see WorldTransition). */
+html[data-wt]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0a0a0a;
+}
+html[data-wt="subrate"]::after {
+  background: #ecf884;
+}
+html[data-wt="gov"]::after {
+  background: #938a4d;
+}
+html[data-wt="sharedrobe"]::after {
+  background: #d8fd7a;
+}
+html[data-wt="projecx"]::after {
+  background: #c8f31b;
+}
+html[data-wt="miran-hills"]::after {
+  background: #17222f;
+}
+html[data-wt="mr-home"]::after {
+  background: #e9c91c;
+}
+html[data-wt="layered"]::after {
+  background: #6e142a;
+}
+html[data-wt="polo-avenue"]::after {
+  background: #faf9f7;
+}
+html[data-wt="dinova"]::after {
+  background: #ffffff;
+}
+html[data-wt="amlakone"]::after {
+  background: #f7f7f7;
+}
+html[data-wt="hse-solar"]::after {
+  background: #020907;
+}
+html[data-wt="nile-fresh"]::after {
+  background: #fdfbfb;
+}
+html[data-wt="petzania"]::after {
+  background: #fdfaf7;
+}
+html[data-wt="doro"]::after {
+  background: #ecdece;
+}
+
+/* Case-study rails: sit just under the nav, slide up with it when it hides, and scroll on their own
+   when the chapter list is taller than the screen. html[data-nav] is set by the Nav. */
+.cs-rail {
+  position: sticky;
+  top: 136px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 25%, transparent) transparent;
+  transition:
+    top 500ms var(--ease-out-soft),
+    max-height 500ms var(--ease-out-soft);
+}
+.cs-rail > * {
+  flex-shrink: 0;
+}
+html[data-nav="hidden"] .cs-rail {
+  top: 32px;
+  max-height: calc(100vh - 64px);
+}
+.cs-chips {
+  top: 84px;
+  transition: top 500ms var(--ease-out-soft);
+}
+html[data-nav="hidden"] .cs-chips {
+  top: 0;
+}
+
+/* Case-study breadcrumbs: quiet underline on hover, in the page's own colour. */
+.cs-crumb-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s ease;
+}
+.cs-crumb-link:hover,
+.cs-crumb-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Titles split into even lines (no single word left on the last line); paragraphs avoid orphans. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Motion — see src/components/layout/Motion.tsx.
+   Hidden states only apply once Motion has booted (html.m-ready), so the
+   site reads fine without JavaScript. Reduced motion: Motion never runs.
+   ========================================================================== */
+.m-pending main {
+  opacity: 0;
+}
+/* Waiting to be seen: just transparent (no clips here, so the observer can still see it).
+   Any transition the element has of its own is switched off so hiding is instant. */
+.m-ready [data-m]:not(.m-in) {
+  opacity: 0;
+  transition: none !important;
+}
+/* On the way in: one keyframe animation per mood, holding its first frame through the delay. */
+[data-m].m-in {
+  animation: 1000ms var(--ease-out-soft) var(--m-delay, 0ms) both m-rise;
+}
+/* Content rises gently into place. */
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Screens, photos and covers develop like a print: a soft unmask and settle. */
+[data-m="frame"].m-in {
+  animation-name: m-frame;
+  animation-duration: 1150ms;
+}
+@keyframes m-frame {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    clip-path: inset(6% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Key points: the bar draws down and the words follow it. */
+[data-m="bar"].m-in {
+  animation-name: m-bar;
+  animation-duration: 1100ms;
+}
+@keyframes m-bar {
+  from {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Handwritten notes write themselves in, left to right. */
+[data-m="write"].m-in {
+  animation: 1400ms cubic-bezier(0.45, 0, 0.25, 1) calc(var(--m-delay, 0ms) + 150ms) both m-write;
+}
+@keyframes m-write {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Studio headings wipe in like a clip laid on a timeline. */
+[data-m="wipe"].m-in {
+  animation-name: m-wipe;
+  animation-duration: 1000ms;
+}
+@keyframes m-wipe {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The case-study playhead: a hairline that fills with the story, in the project's ink. */
+.m-playhead {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  background: var(--m-ink);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--m-p, 0));
+  opacity: 0.85;
+}
+
+/* Side navigation: the active entry glides between chapters instead of snapping. */
+[data-rail-item] {
+  transition:
+    background-color 500ms var(--ease-out-soft),
+    color 500ms var(--ease-out-soft),
+    border-color 500ms var(--ease-out-soft),
+    box-shadow 500ms var(--ease-out-soft);
+}
+[data-rail-item] * {
+  transition:
+    background-color 500ms var(--ease-out-soft),
+    color 500ms var(--ease-out-soft),
+    border-color 500ms var(--ease-out-soft);
+}
