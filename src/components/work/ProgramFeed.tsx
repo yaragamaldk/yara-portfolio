@@ -9,13 +9,31 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * The program monitor's picture: a project's screens stacked like frames on a film strip,
  * panned slowly top to bottom and back (pan and scan). Viewfinder corners and a burned-in
- * REC timecode sit on top. Hovering holds the frame; reduced motion shows the first screen.
+ * REC timecode sit on top. Reduced motion shows the first screen.
+ *
+ * - "auto" (the Work page monitor, the mobile carousel): rolls by itself; hovering holds the frame.
+ * - "hover" (project cards, several on screen at once): stands by on the first screen and rolls
+ *   while its card (the nearest link) is hovered or focused.
  */
-export function ProgramFeed({ frames, title, startSeconds }: { frames: readonly string[]; title: string; startSeconds: number }) {
+export function ProgramFeed({
+  frames,
+  title,
+  startSeconds = 0,
+  mode = "auto",
+  timecodeTop = false,
+}: {
+  frames: readonly string[];
+  title: string;
+  startSeconds?: number;
+  mode?: "auto" | "hover";
+  timecodeTop?: boolean;
+}) {
   const viewRef = useRef<HTMLDivElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
-  const [held, setHeld] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  // "auto" rolls unless hovered (hold); "hover" rolls only while hovered.
+  const held = mode === "auto" ? hovered : !hovered;
   const [tc, setTc] = useState(`00:${pad(Math.floor(startSeconds / 60))}:${pad(startSeconds % 60)}:00`);
 
   // How far the reel can move: its height minus the monitor's (re-measured as images load).
@@ -30,6 +48,25 @@ export function ProgramFeed({ frames, title, startSeconds }: { frames: readonly 
     measure();
     return () => ro.disconnect();
   }, [frames]);
+
+  // Hover mode listens on the whole card (the nearest link), not just the picture.
+  useEffect(() => {
+    if (mode !== "hover") return;
+    const host = viewRef.current?.closest("a") ?? viewRef.current;
+    if (!host) return;
+    const on = () => setHovered(true);
+    const off = () => setHovered(false);
+    host.addEventListener("mouseenter", on);
+    host.addEventListener("mouseleave", off);
+    host.addEventListener("focusin", on);
+    host.addEventListener("focusout", off);
+    return () => {
+      host.removeEventListener("mouseenter", on);
+      host.removeEventListener("mouseleave", off);
+      host.removeEventListener("focusin", on);
+      host.removeEventListener("focusout", off);
+    };
+  }, [mode]);
 
   // Burned-in timecode, 25 fps, running from this clip's place in the sequence.
   useEffect(() => {
@@ -51,8 +88,8 @@ export function ProgramFeed({ frames, title, startSeconds }: { frames: readonly 
     <div
       ref={viewRef}
       className="absolute inset-0 overflow-hidden bg-[#0d0d0d]"
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
+      onMouseEnter={mode === "auto" ? () => setHovered(true) : undefined}
+      onMouseLeave={mode === "auto" ? () => setHovered(false) : undefined}
     >
       <div
         ref={reelRef}
@@ -85,10 +122,13 @@ export function ProgramFeed({ frames, title, startSeconds }: { frames: readonly 
       <span aria-hidden className="pointer-events-none absolute right-3 bottom-3 size-4 border-r-2 border-b-2 border-accent lg:right-4 lg:bottom-4" />
       <span
         aria-hidden
-        className="pointer-events-none absolute right-9 bottom-3 flex items-center gap-2 rounded-[4px] bg-[#0d0d0d]/80 px-2 py-1 type-mono text-accent tabular-nums lg:right-11 lg:bottom-4"
+        className={cn(
+          "pointer-events-none absolute right-9 flex items-center gap-2 rounded-[4px] bg-[#0d0d0d]/80 px-2 py-1 type-mono text-accent tabular-nums lg:right-11",
+          timecodeTop ? "top-3 lg:top-4" : "bottom-3 lg:bottom-4",
+        )}
       >
-        <span className={cn("size-2 rounded-full bg-[#ff4d4d]", !held && "animate-pulse")} />
-        {held ? "HOLD" : "REC"} {tc}
+        <span className={cn("size-2 rounded-full", held ? "bg-[#9a9a9a]" : "animate-pulse bg-[#ff4d4d]")} />
+        {held ? (mode === "auto" ? "HOLD" : "STBY") : "REC"} {tc}
       </span>
     </div>
   );

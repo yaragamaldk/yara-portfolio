@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { ProgramFeed } from "@/components/work/ProgramFeed";
 import { projectHref, type Project } from "@/content/projects";
+import { workReels } from "@/content/work-reels";
 import { icons } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 import { Icon } from "./Icon";
@@ -7,8 +9,8 @@ import { SmartLink } from "./SmartLink";
 
 /**
  * Figma component "Project card v2" (2006:15151 / hover 2006:15175).
- * Hover: the device mockup zooms from 484×304 @ (92,68) to 700×440 @ (32,20)
- * and the yellow "Enter project's world" bar rises in.
+ * Cover: the project's real screens on a "monitor" (same as the Work page program monitor).
+ * Hover: the screens pan (REC) and the yellow "Enter project's world" bar rises in.
  */
 type ProjectCardProps = {
   project: Project;
@@ -26,26 +28,13 @@ export function ProjectCard({ project, className, priority }: ProjectCardProps) 
     >
       {/* Shell */}
       <div className="relative rounded-3xl bg-surface-2 p-2">
-        {/* Cover */}
+        {/* Cover: the project's screens on a monitor; rolls (pan and scan) while the card is hovered. */}
         <div className="relative h-[440px] overflow-hidden rounded-2xl bg-surface-1">
-          <div
-            className={cn(
-              "absolute top-[68px] left-[92px] h-[304px] w-[484px] origin-top-left",
-              "transition-transform duration-[900ms] ease-out-soft",
-              // 700 / 484 = 1.4463 → lands exactly on the hover frame (32, 20, 700×440)
-              "group-hover:translate-x-[-60px] group-hover:translate-y-[-48px] group-hover:scale-[1.4463]",
-              "group-focus-visible:translate-x-[-60px] group-focus-visible:translate-y-[-48px] group-focus-visible:scale-[1.4463]",
-            )}
-          >
-            <Image
-              src={image}
-              alt={`${title} — product screens`}
-              fill
-              sizes="700px"
-              priority={priority}
-              className="object-cover opacity-60"
-            />
-          </div>
+          {workReels[slug] ? (
+            <ProgramFeed frames={workReels[slug]!} title={title} mode="hover" timecodeTop />
+          ) : (
+            <Image src={image} alt={`${title} — product screens`} fill sizes="700px" priority={priority} className="object-cover" />
+          )}
         </div>
 
         {/* CTA bar (hover) */}
