@@ -25,10 +25,6 @@ const columns = [
       { label: "Government", href: `${routes.work}#government-platform` },
     ],
   },
-  {
-    title: "CONNECT",
-    links: [...site.socials, { label: "Email", href: `mailto:${site.email}` }],
-  },
 ];
 
 /** Figma component "Footer" (2063:21322). */
