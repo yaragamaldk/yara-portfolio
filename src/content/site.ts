@@ -12,7 +12,6 @@ export const site = {
   location: "Egypt",
   timezone: "Egypt (GMT+2/+3)",
 
-  /** TODO(confirm): drop the PDF into /public/cv/ with this exact name. */
   cvUrl: "/cv/yara-gamal-cv.pdf",
   /** TODO(confirm): Calendly / Cal.com link for the 20-min call. */
   bookingUrl: "mailto:yaragamaldk@gmail.com?subject=Booking%20a%2020-min%20call",

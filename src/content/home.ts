@@ -76,7 +76,7 @@ export const inspector = {
     tools: { label: "TOOLS", items: ["Figma", "Adobe Suite", "Claude", "Higgsfield"] },
     assets: {
       label: "ASSETS",
-      files: [{ name: "CV.pdf", meta: "PDF · 1 page", href: site.cvUrl }],
+      files: [{ name: "CV.pdf", meta: "PDF · 3 pages", href: site.cvUrl }],
     },
   },
 } as const;
