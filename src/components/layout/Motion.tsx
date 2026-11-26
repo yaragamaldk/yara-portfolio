@@ -83,7 +83,7 @@ function collect(root: HTMLElement, world: boolean, out: { el: HTMLElement; kind
         out.push({ el: child, kind: "type" });
         continue;
       }
-      const card = boxed(cs) && r.width < rootW * 0.94 && r.height < 1400;
+      const card = (child.hasAttribute("data-motion-unit") || boxed(cs)) && r.width < rootW * 0.94 && r.height < 1400;
       const leaf = LEAF_TAGS.has(child.tagName) || (child.childElementCount === 0 && (child.textContent ?? "").trim().length > 0);
       if (card || (leaf && !child.querySelector("li, [class*='rounded']"))) {
         out.push({ el: child, kind: kindOf(child, cs, world, r) });

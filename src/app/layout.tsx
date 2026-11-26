@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { CardGooFilter } from "@/components/ui/CardBridge";
 import { SiteCursor } from "@/components/layout/SiteCursor";
 import { WorldTransition } from "@/components/layout/WorldTransition";
 import { Motion } from "@/components/layout/Motion";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body id="top">
         {children}
+        <CardGooFilter />
         <SiteCursor />
         <WorldTransition />
         <Motion />

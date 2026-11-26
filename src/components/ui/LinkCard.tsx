@@ -1,12 +1,13 @@
 import { icons } from "@/lib/assets";
 import { cn } from "@/lib/cn";
+import { CardBridge } from "./CardBridge";
 import { Icon } from "./Icon";
 import { SmartLink } from "./SmartLink";
 
 /**
  * Figma component "Link Card" (2006:15300) — Default/Hover × Dark/Accent.
- * Default: a padded shell + a separate meta bar. Hover: the gap between them
- * fills in so they read as one surface, the CTA turns yellow and the arrow
+ * Default: a padded shell + a separate meta bar. Hover: the two reach for each other
+ * in the middle of the gap and join (CardBridge), the CTA turns yellow and the arrow
  * drifts up-right. Only colours and transforms animate, so nothing jumps.
  */
 type LinkCardProps = {
@@ -46,14 +47,17 @@ export function LinkCard({
     <SmartLink
       href={href}
       download={download || undefined}
+      data-motion-unit
       className={cn(
-        "group flex flex-col gap-2 rounded-3xl bg-transparent",
-        "transition-colors duration-500 ease-out-soft hover:bg-surface-2 focus-visible:bg-surface-2",
+        "group relative isolate flex flex-col gap-2 rounded-3xl",
         className,
       )}
     >
+      {/* Surface: on hover the shell and meta reach for each other in the middle and join. */}
+      <CardBridge metaClassName="h-16 rounded-xl" neckClassName="bottom-[56px]" />
+
       {/* Shell */}
-      <div className="flex min-h-0 flex-1 flex-col rounded-3xl bg-surface-2 p-2">
+      <div className="flex min-h-0 flex-1 flex-col rounded-3xl p-2">
         {/* Panel */}
         <div
           className={cn(
@@ -83,7 +87,7 @@ export function LinkCard({
       </div>
 
       {/* Meta */}
-      <div className="flex h-16 shrink-0 items-center justify-between rounded-xl bg-surface-2 px-6">
+      <div className="flex h-16 shrink-0 items-center justify-between rounded-xl px-6">
         <span className="type-label-s text-fg transition-colors duration-500 ease-out-soft group-hover:text-accent group-focus-visible:text-accent">
           {cta}
         </span>
