@@ -66,7 +66,12 @@ export function Hero() {
   );
 }
 
-/* The selected wordmark on its "artboard", with resize handles and Yara's cursor. */
+/*
+ * The selected wordmark on its "artboard", with resize handles and Yara's cursor.
+ * On load Yara drag-selects it like in Figma: the marquee grows from the top-left corner to the
+ * bottom-right with her cursor, the size label counts up live, then the handles snap on.
+ * Animations live in globals.css (hero-marquee-*); reduced motion shows the finished frame.
+ */
 function Artboard() {
   const handles = ["start", "mid", "end"].flatMap((y) =>
     ["start", "mid", "end"].filter((x) => !(x === "mid" && y === "mid")).map((x) => ({ x, y })),
@@ -84,7 +89,7 @@ function Artboard() {
 
       <div
         className={cn(
-          "relative border-[1.5px] border-accent p-3",
+          "relative p-3",
           "[--handle-end-x:calc(100%-5.5px)] [--handle-end-y:calc(100%-5.5px)] [--handle-mid-x:calc(50%-3.5px)] [--handle-mid-y:calc(50%-7.5px)]",
           "md:[--handle-end-x:calc(100%-1.5px)] md:[--handle-end-y:calc(100%-1.5px)] md:[--handle-mid-x:calc(50%-5.5px)] md:[--handle-mid-y:calc(50%-5.5px)]",
         )}
@@ -102,19 +107,22 @@ function Artboard() {
           </picture>
         </h1>
 
-        {handles.map(({ x, y }) => (
+        {/* The selection marquee: drawn from the top-left corner out to the bottom-right. */}
+        <span aria-hidden className="hero-marquee pointer-events-none absolute top-0 left-0 size-full border-[1.5px] border-accent" />
+
+        {handles.map(({ x, y }, i) => (
           <span
             key={`${x}-${y}`}
             aria-hidden
-            className="absolute size-2 border-[1.5px] border-accent bg-fg"
-            style={{ left: pos.x[x as keyof typeof pos.x], top: pos.y[y as keyof typeof pos.y] }}
+            className="hero-handle absolute size-2 border-[1.5px] border-accent bg-fg"
+            style={{ left: pos.x[x as keyof typeof pos.x], top: pos.y[y as keyof typeof pos.y], animationDelay: `${1750 + i * 45}ms` }}
           />
         ))}
 
-        {/* Yara's cursor, parked on the bottom-right handle */}
+        {/* Yara's cursor: drags from the top-left corner and parks on the bottom-right handle */}
         <div
           aria-hidden
-          className="absolute top-[calc(100%-13.5px)] left-[calc(100%-5.5px)] hidden h-[52px] w-20 lg:block"
+          className="hero-drag-cursor absolute top-[calc(100%-13.5px)] left-[calc(100%-5.5px)] hidden h-[52px] w-20 lg:block"
         >
           <Icon src={cursors.yara} width={20} height={28} className="absolute -top-px -left-px" />
           <span className="absolute top-6 left-4 rounded-pill bg-accent px-2 py-1 type-mono text-on-accent">Yara</span>
@@ -122,9 +130,10 @@ function Artboard() {
       </div>
 
       <div className="flex w-full justify-center">
-        <span className="rounded-pill bg-accent px-2 py-1 type-mono text-on-accent">
-          <span className="md:hidden">{hero.sizeTag.mobile}</span>
-          <span className="hidden md:inline">{hero.sizeTag.desktop}</span>
+        <span className="hero-size rounded-pill bg-accent px-2 py-1 type-mono text-on-accent tabular-nums">
+          <span className="sr-only md:hidden">{hero.sizeTag.mobile}</span>
+          <span className="sr-only hidden md:inline">{hero.sizeTag.desktop}</span>
+          <span aria-hidden className="hero-size-live" />
         </span>
       </div>
 
