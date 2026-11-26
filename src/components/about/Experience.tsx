@@ -9,11 +9,13 @@ export function Experience() {
   const { experience } = aboutPage;
   return (
     <Section id="experience" labelledBy="experience-title">
-      <SectionHead id="experience-title" eyebrow={experience.eyebrow} title={experience.title} size="m" />
-
-      <Button href={experience.cta.href} icon={experience.cta.icon} download className="w-full md:w-fit">
-        {experience.cta.label}
-      </Button>
+      {/* Title left, CV button on the other side of the same row (stacked on phones). */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+        <SectionHead id="experience-title" eyebrow={experience.eyebrow} title={experience.title} size="m" />
+        <Button href={experience.cta.href} icon={experience.cta.icon} download className="w-full shrink-0 md:w-fit">
+          {experience.cta.label}
+        </Button>
+      </div>
 
       <ol className="flex flex-col gap-2">
         {experience.roles.map((item) => (
@@ -36,7 +38,7 @@ export function Experience() {
         lines={experience.note}
         rotate={-4}
         rotateLg={5}
-        className="top-[-64px] right-0 h-[48.41px] w-[124.49px] lg:top-[80px] lg:right-[24px] lg:h-[69.56px] lg:w-[162.28px]"
+        className="top-[-64px] right-0 h-[48.41px] w-[124.49px] lg:top-[-44px] lg:right-[28px] lg:h-[69.56px] lg:w-[162.28px]"
       />
     </Section>
   );

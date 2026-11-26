@@ -1293,6 +1293,7 @@ dd {
    site reads fine without JavaScript. Reduced motion: Motion never runs.
    ========================================================================== */
 .m-pending main,
+.m-pending #contact,
 .m-pending footer {
   opacity: 0;
 }

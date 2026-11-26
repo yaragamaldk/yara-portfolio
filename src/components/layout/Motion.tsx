@@ -48,6 +48,8 @@ function isNote(el: HTMLElement, cs?: CSSStyleDeclaration) {
 function kindOf(el: HTMLElement, cs: CSSStyleDeclaration, world: boolean, r: DOMRect): Kind {
   if (MEDIA_TAGS.has(el.tagName)) return "frame";
   const text = (el.textContent ?? "").trim();
+  // Buttons and pills (an icon + a short label) pop like tags, not develop like pictures.
+  if ((el.tagName === "A" || el.tagName === "BUTTON") && r.height < 96 && text.length < 48) return "pop";
   // A box that is mostly picture (a framed screen, a cover) develops like a print.
   if (el.querySelector("img, video") && text.length < 60) return "frame";
   // Key points / callouts: a thick bar on the left draws down with its text.
@@ -102,7 +104,11 @@ const NUMBER = /^(\D{0,2})(\d{1,4})([%+×x]?)$/;
 /** Big standalone numbers ("22", "93%", "+44") count up from zero the first time they're seen. */
 function countUp(scope: HTMLElement) {
   const els = [scope, ...Array.from(scope.querySelectorAll<HTMLElement>("*"))].filter(
-    (n) => n.childElementCount === 0 && NUMBER.test((n.textContent ?? "").trim()) && parseFloat(getComputedStyle(n).fontSize) >= 36,
+    // Leading-zero labels ("01", "02") are step / service numbers, not counts: they just enter with their row.
+    (n) => {
+      const t = (n.textContent ?? "").trim();
+      return n.childElementCount === 0 && NUMBER.test(t) && !/^\D{0,2}0\d/.test(t) && parseFloat(getComputedStyle(n).fontSize) >= 36;
+    },
   );
   for (const n of els) {
     const [, pre, num, post] = (n.textContent ?? "").trim().match(NUMBER)!;
@@ -245,7 +251,7 @@ export function Motion() {
       return;
     }
     const world = document.querySelector<HTMLElement>("[data-world]:not(#mobile-menu)");
-    const regions = Array.from(document.querySelectorAll<HTMLElement>("main, body > footer, footer[class]")).filter(
+    const regions = Array.from(document.querySelectorAll<HTMLElement>("main, #contact, body > footer, footer[class]")).filter(
       (r, i, all) => !all.some((o) => o !== r && o.contains(r)),
     );
     if (!regions.length) {

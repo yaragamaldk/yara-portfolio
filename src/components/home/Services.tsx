@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { CheekyNote } from "@/components/ui/CheekyNote";
 import { Collapse } from "@/components/ui/Collapse";
 import { Icon } from "@/components/ui/Icon";
@@ -10,7 +9,6 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Tag } from "@/components/ui/Tag";
 import { Toggle } from "@/components/ui/Toggle";
 import { services } from "@/content/home";
-import { routes } from "@/content/site";
 import { icons } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 
@@ -35,16 +33,6 @@ export function Services() {
           />
         ))}
       </div>
-
-      <Button
-        href={services.viewAll.href}
-        variant="secondary"
-        icon={icons.arrowRight20Light}
-        block
-        className="max-lg:mt-2"
-      >
-        {services.viewAll.label}
-      </Button>
 
       <CheekyNote
         lines={services.note}
