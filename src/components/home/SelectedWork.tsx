@@ -10,13 +10,20 @@ import { ProjectCarousel } from "./ProjectCarousel";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { work, type WorkFilter } from "@/content/home";
+import { projects as allProjects } from "@/content/projects";
 import { icons } from "@/lib/assets";
 
 /** 03 · Selected work — filterable projects (Figma 2006:11372). Mobile: dropdown filter + swipe carousel. */
 export function SelectedWork() {
   const [filter, setFilter] = useState<WorkFilter>("All work");
-  const inFilter = (f: WorkFilter) =>
-    f === "All work" ? work.projects : work.projects.filter((p) => p.categories.includes(f));
+  // "All work" = the homepage picks. A category pulls from every project (picks first) so no filter
+  // comes up short or empty; "View all work" below has the full list.
+  const inFilter = (f: WorkFilter) => {
+    if (f === "All work") return work.projects;
+    const picks = work.projects.map((p) => p.slug) as string[];
+    const ordered = [...work.projects, ...allProjects.filter((p) => !picks.includes(p.slug))];
+    return ordered.filter((p) => (p.categories as readonly string[]).includes(f)).slice(0, work.perFilter);
+  };
   const projects = inFilter(filter);
   const counts = Object.fromEntries(work.filters.map((f) => [f, inFilter(f).length])) as Record<WorkFilter, number>;
 

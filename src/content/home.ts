@@ -261,8 +261,10 @@ export const work = {
   filters: ["All work", ...categories.map((c) => c.label)] as const,
   emptyState: "No app case studies on the homepage yet.", // TODO(confirm)
   viewAll: { label: "VIEW ALL WORK", href: routes.work },
-  /** Homepage picks — full data lives in content/projects.ts. */
+  /** Homepage picks ("All work") — full data lives in content/projects.ts. */
   projects: ["subrate", "government-platform", "layered", "miran-hills"].map(projectBySlug),
+  /** A category filter draws from every project (picks first), up to this many cards. */
+  perFilter: 4,
 } as const;
 
 export type WorkFilter = (typeof work.filters)[number];
