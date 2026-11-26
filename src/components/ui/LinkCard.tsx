@@ -6,8 +6,8 @@ import { SmartLink } from "./SmartLink";
 
 /**
  * Figma component "Link Card" (2006:15300) — Default/Hover × Dark/Accent.
- * Default: a padded shell + a separate meta bar. Hover: the two reach for each other
- * in the middle of the gap and join (CardBridge), the CTA turns yellow and the arrow
+ * Default: a padded shell + a separate meta bar. Hover: the gap between them fills in
+ * so they read as one surface (CardBridge), the CTA turns yellow and the arrow
  * drifts up-right. Only colours and transforms animate, so nothing jumps.
  */
 type LinkCardProps = {
@@ -53,8 +53,8 @@ export function LinkCard({
         className,
       )}
     >
-      {/* Surface: on hover the shell and meta reach for each other in the middle and join. */}
-      <CardBridge metaClassName="h-16 rounded-xl" neckClassName="bottom-[56px]" />
+      {/* Surface: on hover the gap between shell and meta fills in. */}
+      <CardBridge metaClassName="h-16 rounded-xl" />
 
       {/* Shell */}
       <div className="flex min-h-0 flex-1 flex-col rounded-3xl p-2">
@@ -88,7 +88,7 @@ export function LinkCard({
 
       {/* Meta */}
       <div className="flex h-16 shrink-0 items-center justify-between rounded-xl px-6">
-        <span className="type-label-s text-fg transition-colors duration-500 ease-out-soft group-hover:text-accent group-focus-visible:text-accent">
+        <span className="type-label-s text-fg transition-colors duration-[900ms] ease-[cubic-bezier(0.45,0,0.15,1)] group-hover:text-accent group-focus-visible:text-accent">
           {cta}
         </span>
         <span className="relative size-5 transition-transform duration-500 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5">

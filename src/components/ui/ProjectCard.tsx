@@ -29,8 +29,8 @@ export function ProjectCard({ project, className, priority }: ProjectCardProps) 
       className={cn("group relative isolate flex h-full scroll-mt-32 flex-col gap-2 lg:scroll-mt-40", className)}
     >
       {/* Shell */}
-      {/* Surface: on hover the shell and meta reach for each other in the middle and join. */}
-      <CardBridge metaClassName="h-[108px] rounded-xl lg:h-24" neckClassName="bottom-[100px] lg:bottom-[88px]" />
+      {/* Surface: on hover the gap between shell and meta fills in. */}
+      <CardBridge metaClassName="h-[108px] rounded-xl lg:h-24" />
 
       <div className="relative rounded-3xl p-2">
         {/* Cover: the project's screens on a monitor; rolls (pan and scan) while the card is hovered. */}
