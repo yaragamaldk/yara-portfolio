@@ -1292,7 +1292,8 @@ dd {
    Hidden states only apply once Motion has booted (html.m-ready), so the
    site reads fine without JavaScript. Reduced motion: Motion never runs.
    ========================================================================== */
-.m-pending main {
+.m-pending main,
+.m-pending footer {
   opacity: 0;
 }
 /* Waiting to be seen: just transparent (no clips here, so the observer can still see it).
@@ -1360,6 +1361,56 @@ dd {
   to {
     opacity: 1;
     clip-path: inset(0 0 0 0);
+  }
+}
+/* Tags, chips, buttons and cards: a soft pop, like a layer dropped onto the canvas. */
+[data-m="pop"].m-in {
+  animation: 700ms cubic-bezier(0.34, 1.36, 0.64, 1) var(--m-delay, 0ms) both m-pop;
+}
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Punchlines type themselves out (Motion.tsx typeOut); the line shows, empty, with a caret. */
+[data-m="type"].m-in {
+  opacity: 1;
+  animation: none;
+}
+.m-caret {
+  display: inline-block;
+  width: 0.08em;
+  min-width: 2px;
+  height: 0.95em;
+  margin-left: 0.04em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: m-caret 900ms steps(1) infinite;
+}
+@keyframes m-caret {
+  50% {
+    opacity: 0;
+  }
+}
+/* The nav bar slides down into place on every page load. Backwards fill only: once it lands it
+   carries no transform, so the fixed mobile menu inside it isn't trapped. */
+.m-nav-in {
+  animation: m-nav-in 800ms cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards;
+}
+@keyframes m-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-nav-in {
+    animation: none;
   }
 }
 /* Studio headings wipe in like a clip laid on a timeline. */
@@ -1439,6 +1490,20 @@ dd {
 .hero-drag-cursor {
   animation: hero-drag-cursor 1200ms cubic-bezier(0.65, 0, 0.35, 1) 500ms both;
 }
+/* Below lg the box spans the screen, so the cursor would hang off the edge: it lets go and fades. */
+@media (max-width: 1023.98px) {
+  .hero-drag-cursor {
+    animation:
+      hero-drag-cursor 1200ms cubic-bezier(0.65, 0, 0.35, 1) 500ms both,
+      hero-cursor-out 500ms ease-out 2100ms both;
+  }
+}
+@keyframes hero-cursor-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 @keyframes hero-drag-cursor {
   from {
     top: -13.5px;
@@ -1463,8 +1528,8 @@ dd {
   }
 }
 .hero-size {
-  --hero-w-end: 324;
-  --hero-h-end: 211;
+  --hero-w-end: 554;
+  --hero-h-end: 356;
   animation:
     hero-size-count 1200ms cubic-bezier(0.65, 0, 0.35, 1) 500ms both,
     hero-size-in 300ms ease-out 500ms both;
@@ -1480,6 +1545,10 @@ dd {
 }
 .hero-size-live::after {
   content: counter(hw) " × " counter(hh);
+}
+/* Once LiveSize runs it writes the live numbers itself. */
+.hero-size[data-live] .hero-size-live {
+  display: none;
 }
 @keyframes hero-size-count {
   from {

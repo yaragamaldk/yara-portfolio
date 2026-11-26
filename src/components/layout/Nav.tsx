@@ -207,7 +207,7 @@ export function Nav({ world }: { world?: NavWorld } = {}) {
       <nav
         aria-label="Main"
         className={cn(
-          "pointer-events-auto mx-auto flex w-full max-w-[1024px] items-center justify-between rounded-nav bg-nav ring-1 ring-nav-line ring-inset",
+          "m-nav-in pointer-events-auto mx-auto flex w-full max-w-[1024px] items-center justify-between rounded-nav bg-nav ring-1 ring-nav-line ring-inset",
           "py-2 pr-2 pl-5 lg:py-4 lg:pr-4 lg:pl-10",
         )}
       >

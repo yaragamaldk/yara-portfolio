@@ -6,6 +6,7 @@ import { brand, cursors, icons } from "@/lib/assets";
 import { cn } from "@/lib/cn";
 import { InspectorPanel } from "./InspectorPanel";
 import { LogoMarquee } from "./LogoMarquee";
+import { LiveSize } from "./LiveSize";
 import { YouCursor } from "./YouCursor";
 
 /**
@@ -84,17 +85,20 @@ function Artboard() {
   } as const;
 
   return (
-    <div className="relative flex w-fit flex-col gap-3">
+    <div className="relative flex w-full flex-col gap-3 lg:w-fit">
       <p className="type-mono whitespace-pre text-accent">{hero.artboardLabel}</p>
 
       <div
+        data-motion="off"
+        data-hero-selection
         className={cn(
           "relative p-3",
           "[--handle-end-x:calc(100%-5.5px)] [--handle-end-y:calc(100%-5.5px)] [--handle-mid-x:calc(50%-3.5px)] [--handle-mid-y:calc(50%-7.5px)]",
           "md:[--handle-end-x:calc(100%-1.5px)] md:[--handle-end-y:calc(100%-1.5px)] md:[--handle-mid-x:calc(50%-5.5px)] md:[--handle-mid-y:calc(50%-5.5px)]",
         )}
       >
-        <h1 className="relative h-[188px] w-[300px] md:h-[328px] md:w-[528px]">
+        {/* Below lg the wordmark fills the page width (lined up with the nav bar); lg+ keeps Figma's 528×328. */}
+        <h1 className="relative aspect-[300/190] w-full md:aspect-[528/331] lg:aspect-auto lg:h-[328px] lg:w-[528px]">
           <picture>
             <source media="(min-width: 768px)" srcSet={brand.wordmarkHero} />
             <img
@@ -102,7 +106,7 @@ function Artboard() {
               alt="Yara Gamal"
               width={300}
               height={190}
-              className="absolute top-[-1px] left-0 h-[190px] w-[300px] max-w-none md:top-[-2px] md:h-[331px] md:w-[528px]"
+              className="absolute top-[-1px] left-0 h-auto w-full max-w-none md:top-[-2px] lg:h-[331px] lg:w-[528px]"
             />
           </picture>
         </h1>
@@ -122,7 +126,7 @@ function Artboard() {
         {/* Yara's cursor: drags from the top-left corner and parks on the bottom-right handle */}
         <div
           aria-hidden
-          className="hero-drag-cursor absolute top-[calc(100%-13.5px)] left-[calc(100%-5.5px)] hidden h-[52px] w-20 lg:block"
+          className="hero-drag-cursor absolute top-[calc(100%-13.5px)] left-[calc(100%-5.5px)] h-[52px] w-20"
         >
           <Icon src={cursors.yara} width={20} height={28} className="absolute -top-px -left-px" />
           <span className="absolute top-6 left-4 rounded-pill bg-accent px-2 py-1 type-mono text-on-accent">Yara</span>
@@ -131,13 +135,13 @@ function Artboard() {
 
       <div className="flex w-full justify-center">
         <span className="hero-size rounded-pill bg-accent px-2 py-1 type-mono text-on-accent tabular-nums">
-          <span className="sr-only md:hidden">{hero.sizeTag.mobile}</span>
-          <span className="sr-only hidden md:inline">{hero.sizeTag.desktop}</span>
+          <span className="sr-only">{hero.sizeTag.desktop}</span>
           <span aria-hidden className="hero-size-live" />
+          <LiveSize />
         </span>
       </div>
 
-      <p className="absolute top-[444px] left-[284px] hidden type-note whitespace-nowrap text-accent lg:block">
+      <p data-type-delay="1900" className="absolute top-[444px] left-[284px] hidden type-note whitespace-nowrap text-accent lg:block">
         {hero.selectionNote}
       </p>
     </div>
