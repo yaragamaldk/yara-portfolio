@@ -25,7 +25,7 @@ export const site = {
 
   /** TODO(confirm): real profile URLs. */
   socials: [
-    { label: "LinkedIn", href: "#" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/yaragamal/" },
     { label: "Behance", href: "#" },
     { label: "Dribbble", href: "#" },
     { label: "Instagram", href: "#" },

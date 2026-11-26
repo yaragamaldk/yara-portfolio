@@ -24,7 +24,6 @@ export const aboutPage = {
       "I design dashboards, design systems, e-commerce and websites for teams in Egypt, the Gulf and beyond. Before UX, I led a video-editing team serving clients across different markets and cultures — where I learned to tell stories, move fast and adapt to anyone's way of working.",
     actions: [
       { label: "DOWNLOAD CV", href: site.cvUrl, icon: icons.cloudDownload20Dark, variant: "primary", download: true },
-      // TODO(confirm): LinkedIn URL lives in site.socials.
       { label: "LINKEDIN", href: linkedIn, icon: icons.link20Accent, variant: "outline" },
     ],
     portrait: {

@@ -353,14 +353,22 @@ function MobileMenu({
           {site.email}
         </a>
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
-          {site.socials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} className="inline-flex items-center gap-4 type-mono text-fg-muted">
-                {s.label.toUpperCase()}
-                <Icon src={icons.diagonalArrow16Muted} size={16} />
-              </a>
-            </li>
-          ))}
+          {/* Only profiles with a real URL; placeholders ("#") stay hidden until they're filled in. */}
+          {site.socials
+            .filter((s) => s.href !== "#")
+            .map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 type-mono text-fg-muted"
+                >
+                  {s.label.toUpperCase()}
+                  <Icon src={icons.diagonalArrow16Muted} size={16} />
+                </a>
+              </li>
+            ))}
         </ul>
       </div>
     </div>

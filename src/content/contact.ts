@@ -53,7 +53,6 @@ export const contactPage = {
   methods: {
     email: { label: "EMAIL", value: site.email, action: "Copy", copied: "Copied" },
     bookingAction: { label: "Book", href: site.bookingUrl },
-    // TODO(confirm): real LinkedIn URL lives in site.socials.
     linkedIn: { label: "LINKEDIN", value: "linkedin.com/in/yaragamal", action: "Open", href: linkedIn },
     location: { label: "LOCATION", value: `${site.location} · GMT+2/+3 · Remote worldwide` },
     availability: "Open to projects & full-time roles",
