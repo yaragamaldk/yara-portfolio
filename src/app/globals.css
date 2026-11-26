@@ -1382,19 +1382,57 @@ dd {
   opacity: 1;
   animation: none;
 }
+/* Each letter fades in instead of popping on, so the writing reads as one smooth stroke. */
+.m-ch {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out-soft);
+}
+.m-ch.is-on {
+  opacity: 1;
+}
+/* Zero-width caret: it never pushes the letters around. */
 .m-caret {
+  position: relative;
   display: inline-block;
-  width: 0.08em;
-  min-width: 2px;
+  width: 0;
   height: 0.95em;
-  margin-left: 0.04em;
   vertical-align: -0.1em;
+}
+.m-caret::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0.06em;
+  width: max(2px, 0.07em);
+  border-radius: 1px;
   background: currentColor;
-  animation: m-caret 900ms steps(1) infinite;
+  animation: m-caret 1s ease-in-out infinite;
+}
+.m-caret.is-out::after {
+  animation: none;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out-soft);
 }
 @keyframes m-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
   50% {
-    opacity: 0;
+    opacity: 0.1;
+  }
+}
+/* While it writes, the note eases into its tilt (the "rotate" property stacks on its own transform). */
+.m-type-settle {
+  animation: m-type-settle 1600ms var(--ease-out-soft) var(--m-delay, 0ms) both !important;
+}
+@keyframes m-type-settle {
+  from {
+    rotate: -4deg;
+    translate: 0 6px;
+  }
+  to {
+    rotate: 0deg;
+    translate: 0 0;
   }
 }
 /* The nav bar slides down into place on every page load. Backwards fill only: once it lands it

@@ -26,7 +26,7 @@ const LEAF_TAGS = new Set(["H1", "H2", "H3", "H4", "H5", "P", "FIGURE", "IMG", "
 const MEDIA_TAGS = new Set(["IMG", "VIDEO", "PICTURE", "FIGURE"]);
 const STAGGER = 60;
 const MAX_STAGGER = 8;
-const TYPE_MS = 34;
+const TYPE_MS = 46;
 
 function boxed(cs: CSSStyleDeclaration) {
   const bg = cs.backgroundColor;
@@ -38,7 +38,9 @@ function boxed(cs: CSSStyleDeclaration) {
 
 /** Handwritten punchlines: the note classes, or anything set in the handwriting face. */
 function isNote(el: HTMLElement, cs?: CSSStyleDeclaration) {
-  if (el.childElementCount > 0 || !(el.textContent ?? "").trim()) return false;
+  // Plain text, or lines wrapped in spans (multi-line notes type as one piece, line by line).
+  if (!(el.textContent ?? "").trim()) return false;
+  if ([...el.querySelectorAll("*")].some((c) => !/^(SPAN|BR|EM|STRONG|B|I)$/.test(c.tagName))) return false;
   if (/\btype-note/.test(el.className.toString())) return true;
   return /caveat/i.test((cs ?? getComputedStyle(el)).fontFamily);
 }
@@ -130,37 +132,76 @@ function countUp(scope: HTMLElement) {
  * never reflows while it types; a caret blinks at the end and leaves once it's done.
  */
 function typeOut(el: HTMLElement, delay: number) {
+  // A note can be reached twice (on its own and inside a card); it only ever writes once.
+  if (el.dataset.typing) return;
+  el.dataset.typing = "1";
   const text = el.textContent ?? "";
-  const typed = document.createElement("span");
+  const original = Array.from(el.childNodes).map((n) => n.cloneNode(true));
+  // Wrap every character in its own span, keeping the line structure (each line is its own block),
+  // so lines type one after another and nothing reflows while it writes.
+  const lines: HTMLSpanElement[][] = [];
+  const blockOf = (n: Node) => {
+    let p = n.parentElement;
+    while (p && p !== el && getComputedStyle(p).display !== "block") p = p.parentElement;
+    return p ?? el;
+  };
+  let lastBlock: Element | null = null;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  for (const node of nodes) {
+    const block = blockOf(node);
+    if (block !== lastBlock) {
+      lines.push([]);
+      lastBlock = block;
+    }
+    const frag = document.createDocumentFragment();
+    for (const ch of node.data) {
+      const c = document.createElement("span");
+      c.className = "m-ch";
+      c.textContent = ch;
+      lines[lines.length - 1].push(c);
+      frag.append(c);
+    }
+    node.replaceWith(frag);
+  }
   const caret = document.createElement("span");
-  const rest = document.createElement("span");
   caret.className = "m-caret";
-  caret.style.display = "none"; // appears when the typing starts, not while waiting its turn
   caret.setAttribute("aria-hidden", "true");
-  rest.style.visibility = "hidden";
-  rest.textContent = text;
   el.setAttribute("aria-label", text);
-  el.replaceChildren(typed, caret, rest);
-  el.classList.add("m-in");
-  let i = 0;
+  el.classList.add("m-in", "m-type-settle");
+  el.style.setProperty("--m-delay", `${delay}ms`);
+
+  let li = 0;
+  let ci = 0;
   const step = () => {
-    if (i === 0) caret.style.display = "";
-    i++;
-    typed.textContent = text.slice(0, i);
-    rest.textContent = text.slice(i);
-    if (i < text.length) {
-      // A little human unevenness: longer beats after punctuation and spaces.
-      const ch = text[i - 1];
-      window.setTimeout(step, TYPE_MS + (/[,.—–!?:]/.test(ch) ? 160 : ch === " " ? 40 : Math.random() * 30));
-    } else
+    const line = lines[li];
+    if (!line) return finish();
+    const c = line[ci];
+    if (!c) {
+      // End of a line: a breath, then the caret drops to the next one.
+      li++;
+      ci = 0;
+      return window.setTimeout(step, lines[li] ? 380 : 0);
+    }
+    c.classList.add("is-on");
+    c.after(caret);
+    ci++;
+    const ch = c.textContent ?? "";
+    window.setTimeout(step, TYPE_MS + (/[,.—–!?:]/.test(ch) ? 220 : ch === " " ? 30 : Math.random() * 14));
+  };
+  const finish = () =>
+    window.setTimeout(() => {
+      caret.classList.add("is-out");
       window.setTimeout(() => {
-        el.textContent = text;
+        el.replaceChildren(...original);
         el.removeAttribute("aria-label");
         el.removeAttribute("data-m");
-        el.classList.remove("m-in");
-      }, 1400);
-  };
-  window.setTimeout(step, delay + 120);
+        el.classList.remove("m-in", "m-type-settle");
+        el.style.removeProperty("--m-delay");
+      }, 400);
+    }, 1200);
+  window.setTimeout(step, delay + 180);
 }
 
 /** The world's playhead: a hairline at the top of the screen that fills as you read. */
@@ -215,7 +256,11 @@ export function Motion() {
     const items: { el: HTMLElement; kind: Kind }[] = [];
     regions.forEach((r) => collect(r, !!world, items));
     const seen = new Set<HTMLElement>();
-    const list = items.filter(({ el }) => (seen.has(el) ? false : (seen.add(el), true)));
+    const typed = items.filter((i) => i.kind === "type").map((i) => i.el);
+    // A note inside another note (a styled full stop) writes as part of its parent.
+    const list = items.filter(({ el, kind }) =>
+      seen.has(el) || (kind === "type" && typed.some((t) => t !== el && t.contains(el))) ? false : (seen.add(el), true),
+    );
 
     const fold = window.innerHeight * 0.95;
     const base = world ? (html.dataset.wt ? 520 : 160) : 260; // after the nav has slid down
