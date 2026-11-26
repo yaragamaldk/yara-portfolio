@@ -134,19 +134,19 @@ function Navigation() {
         </div>
       </div>
 
-      {/* Card sort */}
+      {/* Grouping by intent */}
       <div className="flex flex-col gap-4 rounded-2xl bg-cs-card p-5 lg:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="type-cs-h3 text-cs-ink">{c.cardSort.title}</h3>
+          <h3 className="type-cs-h3 text-cs-ink">{c.grouping.title}</h3>
           <Pill tone="lime" square>
-            {c.cardSort.pill}
+            {c.grouping.pill}
           </Pill>
         </div>
         <div className="flex flex-col items-stretch gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-2 rounded-lg bg-cs-tint p-4 lg:w-60 lg:shrink-0">
-            <p className="type-mono text-cs-muted">UNSORTED</p>
+            <p className="type-mono text-cs-muted">10 MODULES</p>
             <ul className="flex flex-wrap gap-2">
-              {c.cardSort.unsorted.map((u) => (
+              {c.grouping.unsorted.map((u) => (
                 <li key={u}>
                   <Pill tone="white" square>
                     {u}
@@ -157,7 +157,7 @@ function Navigation() {
           </div>
           <ArrowRight className="shrink-0 self-center text-cs-muted max-lg:rotate-90" />
           <div className="grid flex-1 gap-4 sm:grid-cols-3">
-            {c.cardSort.groups.map((g) => (
+            {c.grouping.groups.map((g) => (
               <div key={g.label} className={cn("flex flex-col gap-2 rounded-lg p-4", groupBg[g.tone])}>
                 <p className="type-mono text-cs-ink">{g.label}</p>
                 <p className="type-ui-xs text-cs-grey">{g.hint}</p>

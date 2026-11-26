@@ -185,7 +185,7 @@ export const subrate = {
       title: "03  One sidebar for the whole product",
       pill: { text: "★  Most critical decision", tone: "ink" },
       intro:
-        "The sidebar is how people find everything in Subrate — and in v1 it was the most confusing part: unlabelled icons, a second panel that changed with every module, and trees up to three levels deep. It was hard to tell where anything lived. I rebuilt it from a card sort.",
+        "The sidebar is how people find everything in Subrate — and in v1 it was the most confusing part: unlabelled icons, a second panel that changed with every module, and trees up to three levels deep. It was hard to tell where anything lived, and the owner had already flagged it as a key problem. I rebuilt it around what people come to do.",
       v1: {
         label: "v1 · Before",
         caption: "Same rail, two different second panels",
@@ -206,14 +206,14 @@ export const subrate = {
         src: img("nav-full"),
         notes: [
           ["✓  Every item labelled", "Icons support the word, never replace it."],
-          ["✓  3 groups by intent", "Intelligence · Operations · Admin — from the card sort."],
+          ["✓  3 groups by intent", "Intelligence · Operations · Admin — by what people come to do."],
           ["✓  One level, no trees", "Sub-pages moved into in-page tabs."],
           ["✓  Badges = what needs you", "Counts on Listen, AI Agents, Insights."],
           ["✓  Account lives here too", "Plan usage + Upgrade on top, workspace switcher at the bottom."],
         ],
       },
-      cardSort: {
-        title: "How I got there: a card sort",
+      grouping: {
+        title: "How I got there: grouping by intent",
         pill: "10 modules → 3 groups",
         unsorted: [
           "Leads",
