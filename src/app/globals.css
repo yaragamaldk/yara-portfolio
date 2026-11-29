@@ -1619,3 +1619,140 @@ dd {
     --hero-h: var(--hero-h-end);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* How I work: the step pictures build themselves in turn (ProcessArt) */
+/* ------------------------------------------------------------------ */
+.pa [data-a] {
+  opacity: 0;
+}
+.pa.is-on [data-a] {
+  animation: var(--pa-anim) var(--pa-dur, 700ms) var(--ease-out-soft) var(--d, 0ms) both;
+}
+.pa [data-a="drop"] {
+  --pa-anim: pa-drop;
+  --pa-dur: 900ms;
+  rotate: var(--r);
+}
+.pa [data-a="fade"] {
+  --pa-anim: pa-fade;
+}
+.pa [data-a="draw"] {
+  --pa-anim: pa-draw;
+  --pa-dur: 800ms;
+}
+.pa [data-a="fill"] {
+  --pa-anim: pa-fill;
+  --pa-dur: 900ms;
+}
+.pa [data-a="select"] {
+  --pa-anim: pa-select;
+  --pa-dur: 600ms;
+}
+.pa [data-a="rise"] {
+  --pa-anim: pa-rise;
+  --pa-dur: 1000ms;
+}
+.pa [data-a="cursor"] {
+  --pa-anim: pa-cursor;
+  --pa-dur: 1400ms;
+}
+@keyframes pa-drop {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+    rotate: calc(var(--r) * 2.4);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: var(--r);
+  }
+}
+@keyframes pa-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pa-draw {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Starts as its wireframe (no colour) and fills in. */
+@keyframes pa-fill {
+  from {
+    opacity: 0.35;
+    filter: grayscale(1) brightness(0.55);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes pa-select {
+  0% {
+    opacity: 0;
+    scale: 1.25;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pa-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+/* The visitor's cursor glides in and taps the button. */
+@keyframes pa-cursor {
+  0% {
+    opacity: 0;
+    translate: 40px 26px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  75% {
+    scale: 0.85;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+.pa.is-on .pa-live {
+  animation: pa-live 1.6s ease-in-out infinite;
+}
+@keyframes pa-live {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa [data-a],
+  .pa.is-on [data-a] {
+    opacity: 1;
+    animation: none;
+  }
+  .pa.is-on .pa-live {
+    animation: none;
+  }
+}

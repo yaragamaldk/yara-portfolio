@@ -90,7 +90,7 @@ function collect(root: HTMLElement, world: boolean, out: { el: HTMLElement; kind
       if (card || (leaf && !child.querySelector("li, [class*='rounded']"))) {
         out.push({ el: child, kind: kindOf(child, cs, world, r) });
         // A card's handwritten notes still type (after the card lands).
-        child.querySelectorAll<HTMLElement>("*").forEach((n) => n.getClientRects().length > 0 && isNote(n) && out.push({ el: n, kind: "type" }));
+        child.querySelectorAll<HTMLElement>("*").forEach((n) => n.getClientRects().length > 0 && !n.closest("[aria-hidden='true']") && isNote(n) && out.push({ el: n, kind: "type" }));
         continue;
       }
       walk(child);

@@ -5,6 +5,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { process } from "@/content/home";
 import { icons } from "@/lib/assets";
+import { ProcessArt, ProcessArtRow } from "./ProcessArt";
 
 /** 06 · How I work (Figma 2006:11667). */
 export function Process() {
@@ -12,15 +13,23 @@ export function Process() {
     <Section id="process" labelledBy="process-title" tight gap="gap-7 lg:gap-16">
       <SectionHead id="process-title" eyebrow={process.eyebrow} title={process.title} className="lg:gap-5" />
 
-      <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {process.steps.map((step) => (
-          <li key={step.n} className="flex flex-col gap-3 rounded-2xl bg-surface-2 p-6">
-            <p className="type-h2 text-accent lg:type-h1">{step.n}</p>
-            <h3 className="type-h4 text-fg">{step.title}</h3>
-            <p className="type-body-s text-fg-muted">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+      {/* Each step is shown, not told: the same screen gets more finished card by card. */}
+      <ProcessArtRow>
+        {process.steps.map((step, i) => {
+          return (
+            <li key={step.n} className="flex flex-col gap-4 rounded-2xl bg-surface-2 p-3 pb-5">
+              <ProcessArt step={i} />
+              <div className="flex flex-col gap-1.5 px-2">
+                <h3 className="flex items-baseline gap-2 type-h4 text-fg">
+                  <span className="type-mono text-accent">{step.n}</span>
+                  {step.title}
+                </h3>
+                <p className="type-body-s text-fg-muted">{step.body}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ProcessArtRow>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col gap-4 rounded-2xl bg-accent p-7 text-on-accent">
