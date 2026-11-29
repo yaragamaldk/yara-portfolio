@@ -148,22 +148,38 @@
 @utility type-h1 {
   font-family: var(--font-display);
   font-size: 48px;
-  line-height: 72px;
+  /* Tight on phones so multi-line headlines hold together; the desktop rhythm is unchanged. */
+  line-height: 52px;
+  @media (width >= 64rem) {
+    line-height: 72px;
+  }
 }
 @utility type-h2 {
   font-family: var(--font-display);
   font-size: 40px;
-  line-height: 60px;
+  /* Tight on phones so multi-line headlines hold together; the desktop rhythm is unchanged. */
+  line-height: 44px;
+  @media (width >= 64rem) {
+    line-height: 60px;
+  }
 }
 @utility type-h3 {
   font-family: var(--font-display);
   font-size: 32px;
-  line-height: 48px;
+  /* Tight on phones so multi-line headlines hold together; the desktop rhythm is unchanged. */
+  line-height: 38px;
+  @media (width >= 64rem) {
+    line-height: 48px;
+  }
 }
 @utility type-h4 {
   font-family: var(--font-display);
   font-size: 28px;
-  line-height: 40px;
+  /* Tight on phones so multi-line headlines hold together; the desktop rhythm is unchanged. */
+  line-height: 34px;
+  @media (width >= 64rem) {
+    line-height: 40px;
+  }
 }
 @utility type-h5 {
   font-family: var(--font-display);
