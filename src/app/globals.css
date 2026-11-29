@@ -1756,3 +1756,33 @@ dd {
     animation: none;
   }
 }
+
+/* About › markets: the mirror card slides in from its own reading side when the language flips. */
+.mirror-in-ltr,
+.mirror-in-rtl {
+  animation: mirror-in 700ms var(--ease-out-soft) both;
+}
+.mirror-in-ltr {
+  --mx: -14px;
+}
+.mirror-in-rtl {
+  --mx: 14px;
+}
+@keyframes mirror-in {
+  from {
+    opacity: 0;
+    translate: var(--mx) 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mirror-in-ltr,
+  .mirror-in-rtl {
+    animation: none;
+  }
+}

@@ -147,20 +147,43 @@ export const aboutPage = {
   markets: {
     eyebrow: "HOW I WORK ACROSS MARKETS — (04)",
     titleLines: ["BASED IN EGYPT.", "WORKING WORLDWIDE."],
+    /** Short labels; the strip and the mirror card below do the explaining. */
     points: [
-      {
-        title: "Adapt fast",
-        body: "Working with clients from different markets taught me to read a brief — and a culture — quickly.",
-      },
-      {
-        title: "Overlap & clarity",
-        body: "Shared working hours, weekly check-ins and async-friendly files so nothing waits on a timezone.",
-      },
-      {
-        title: "Bilingual by default",
-        body: "I design natively in Arabic and English — RTL layouts are first-class, not an afterthought.",
-      },
+      { title: "ADAPT FAST", body: "Different markets taught me to read a brief — and a culture — quickly." },
+      { title: "OVERLAP", body: "Shared hours, weekly check-ins and async-friendly files." },
+      { title: "BILINGUAL", body: "Arabic and English, RTL designed first-class — flip the card." },
     ],
+    /** Working days drawn on a Cairo-time axis (hours, 24h). */
+    strip: {
+      axis: { from: 6, to: 24 },
+      rows: [
+        { label: "EGYPT · ME", from: 9, to: 18, local: "9–6 Cairo", me: true },
+        { label: "GULF", from: 8, to: 17, local: "9–6 Riyadh", me: false },
+        { label: "EUROPE", from: 10, to: 19, local: "9–6 CET", me: false },
+      ],
+      overlap: { from: 10, to: 17, label: "7 SHARED HOURS, EVERY WORKDAY" },
+    },
+    /** The same "book a call" screen in both languages — the card flips between them. */
+    mirror: {
+      en: {
+        tag: "EN · LTR",
+        title: "Book a 20-min call",
+        sub: "Pick a time that works for you",
+        days: ["Sun 29", "Mon 30", "Tue 1"],
+        slots: ["10:00 AM", "1:30 PM", "4:00 PM"],
+        step: "Step 1 of 2",
+        cta: "Confirm",
+      },
+      ar: {
+        tag: "AR · RTL",
+        title: "احجز مكالمة ٢٠ دقيقة",
+        sub: "اختر الوقت المناسب لك",
+        days: ["الأحد ٢٩", "الإثنين ٣٠", "الثلاثاء ١"],
+        slots: ["١٠:٠٠ ص", "١:٣٠ م", "٤:٠٠ م"],
+        step: "الخطوة ١ من ٢",
+        cta: "تأكيد",
+      },
+    },
   },
 
   offScreen: {

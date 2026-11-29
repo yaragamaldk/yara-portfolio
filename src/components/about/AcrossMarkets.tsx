@@ -1,36 +1,39 @@
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { aboutPage } from "@/content/about";
-import { cn } from "@/lib/cn";
+import { MirrorCard, OverlapStrip } from "./MarketsVisuals";
 
-/** Figma text-box widths on desktop, so each paragraph breaks where the design does. */
-const bodyWidths = ["lg:w-[281px]", "lg:w-[280px]", "lg:w-[292px]"];
-
-/** Figma "Across markets band" — the yellow band (desktop 2006:13854). */
+/**
+ * The yellow "Based in Egypt. Working worldwide." band. Shown, not told: the overlap strip
+ * proves the shared hours, the mirror card proves Arabic/RTL, and the three points shrink
+ * to short labels underneath.
+ */
 export function AcrossMarkets() {
   const { markets } = aboutPage;
   return (
     <Section id="markets" labelledBy="markets-title" className="bg-accent text-on-accent">
-      <SectionHead
-        id="markets-title"
-        eyebrow={markets.eyebrow}
-        size="m"
-        tone="on-accent"
-        title={markets.titleLines.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      />
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <SectionHead
+          id="markets-title"
+          eyebrow={markets.eyebrow}
+          size="m"
+          tone="on-accent"
+          title={markets.titleLines.map((line) => (
+            <span key={line} className="block lg:whitespace-nowrap">
+              {line}
+            </span>
+          ))}
+        />
+        <MirrorCard />
+      </div>
 
-      <ol className="grid gap-6 lg:grid-cols-3 lg:gap-5">
-        {markets.points.map((point, i) => (
+      <OverlapStrip />
+
+      <ol className="grid gap-6 border-t border-on-accent/20 pt-8 lg:grid-cols-3 lg:gap-10">
+        {markets.points.map((point) => (
           <li key={point.title} className="flex flex-col gap-2">
-            <p aria-hidden className="type-h3">
-              {String(i + 1).padStart(2, "0")}
-            </p>
-            <h3 className="type-h4">{point.title}</h3>
-            <p className={cn("type-body-s", bodyWidths[i])}>{point.body}</p>
+            <h3 className="type-mono">{point.title}</h3>
+            <p className="type-body-s">{point.body}</p>
           </li>
         ))}
       </ol>
