@@ -1,8 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { SmartLink } from "@/components/ui/SmartLink";
 import { aboutPage } from "@/content/about";
-import { icons } from "@/lib/assets";
 import { SketchShipPortrait } from "./SketchShipPortrait";
 
 /** Figma "About header" — desktop 2006:13481, mobile (2006:13635 › About header). */
@@ -50,18 +47,7 @@ export function AboutHeader() {
           <div key={fact.label} className="flex flex-col gap-2 lg:last:w-[148px]">
             <dt className="type-mono-s text-fg-muted">{fact.label}</dt>
             <dd className="type-ui-strong-m text-fg">
-              {"href" in fact ? (
-                <SmartLink href={fact.href} className="group inline-flex items-center gap-2">
-                  <span className="underline-offset-4 group-hover:underline">{fact.value}</span>
-                  <Icon
-                    src={icons.diagonalArrow16Light}
-                    size={16}
-                    className="transition-transform duration-500 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </SmartLink>
-              ) : (
-                fact.value
-              )}
+              {fact.value}
             </dd>
           </div>
         ))}

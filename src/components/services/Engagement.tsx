@@ -18,11 +18,6 @@ export function Engagement() {
         ))}
       </div>
 
-      <p className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
-        <span className="type-mono text-accent">{engagement.addOn.label}</span>
-        <span className="type-body text-fg-muted">{engagement.addOn.body}</span>
-      </p>
-
       <div className="flex flex-col gap-5 rounded-3xl bg-surface-2 p-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2 lg:w-[560px]">
           <h3 className="type-h4 text-fg lg:type-h3">{engagement.notSure.title}</h3>

@@ -333,13 +333,12 @@ export const services = {
     {
       n: "03",
       title: "WEBSITES & E-COMMERCE",
-      body: "Marketing sites and online stores designed to convert — delivered dev-ready and taken live with my development partner.",
+      body: "Marketing sites and online stores designed to convert — delivered dev-ready and checked until they're live.",
       seenIn: ["Layered", "New Egypt Gold", "Esproses", "Miran Hills", "PROJECX"],
       deliverables: [
         "Sitemap & content structure",
         "Landing & product pages",
         "Cart & checkout UX",
-        "Development & launch (with partner)",
       ],
       tags: ["Websites", "E-commerce", "Motion", "Responsive", "Dev handoff"],
     },
@@ -361,17 +360,6 @@ export const process = {
     { n: "03", title: "DESIGN", body: "UI, design system and prototypes, reviewed with you every week." },
     { n: "04", title: "DELIVER", body: "Dev-ready files, specs and design QA — until it's live and right." },
   ],
-  partner: {
-    eyebrow: "BUILD PARTNER",
-    title: `I design. ${site.partner.shortName} builds.`,
-    body: "My development partner turns my designs into fast, responsive, production-ready websites — one team from Figma to launch.",
-    cta: { label: `SEE ${site.partner.shortName.toUpperCase()} WORK`, href: site.partner.url },
-  },
-  markets: {
-    eyebrow: "ACROSS MARKETS & CULTURES",
-    title: "Based in Egypt. Working worldwide.",
-    body: "I've worked with teams in Egypt, the Gulf and international clients — so I adapt quickly to new markets, languages and ways of working.",
-  },
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -394,7 +382,7 @@ export const faq = {
     },
     {
       q: "Do you develop the websites too?",
-      a: "I design, and my development partner builds. You get one team from Figma to launch: dev-ready files, a build I review against the design, then domain and deployment.",
+      a: "I design and hand over dev-ready files and specs, then work with your developers and review the build against the design until it's live.",
     },
     {
       q: "Can you design in Arabic (RTL)?",

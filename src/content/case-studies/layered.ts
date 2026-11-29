@@ -27,7 +27,7 @@ export const layered = {
     { label: "MY ROLE", value: "Product designer", detail: "+ content & photo direction" },
     { label: "CLIENT", value: "Layered", detail: "E-commerce · Egypt" },
     { label: "SCOPE", value: "Store + 3 ops apps", detail: "UX · UI · design system" },
-    { label: "YEAR", value: "2026", detail: "Live · layered-eg.com" },
+    { label: "YEAR", value: "2026", detail: "Live · developed by Mohammad Alakel" },
   ],
 
   cover: {

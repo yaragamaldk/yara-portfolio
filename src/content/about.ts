@@ -36,7 +36,6 @@ export const aboutPage = {
       { label: "BASED IN", value: site.location },
       { label: "CLIENTS", value: "Egypt · GCC · international" },
       { label: "LANGUAGES", value: "Arabic · English" },
-      { label: "BUILD PARTNER", value: site.partner.shortName, href: site.partner.url },
     ],
   },
 

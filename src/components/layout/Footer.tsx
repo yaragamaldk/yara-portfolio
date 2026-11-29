@@ -74,16 +74,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <p className="type-ui-xs text-fg-muted">
-            © {new Date().getFullYear()} {site.name}. Designed by Yara · Developed with{" "}
-            <a
-              href={site.partner.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:underline"
-            >
-              {site.partner.name}
-            </a>
-            .
+            © {new Date().getFullYear()} {site.name}.
           </p>
           <a
             href="#top"

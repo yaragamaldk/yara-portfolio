@@ -19,7 +19,7 @@ export const servicesPage = {
     eyebrow: "SERVICES",
     title: "UX/UI DESIGN SERVICES",
     intro:
-      "Dashboards, design systems, websites and e-commerce — for teams in Egypt, the Gulf and worldwide. From first workshop to launch, with my development partner on hand to build.",
+      "Dashboards, design systems, websites and e-commerce — for teams in Egypt, the Gulf and worldwide. From first workshop to launch.",
   },
 
   labels: { deliverables: "WHAT YOU GET", sectors: "SECTORS", seenIn: "SEEN IN", bestFor: "BEST FOR" },
@@ -76,7 +76,7 @@ export const servicesPage = {
       jump: "03 Websites & e-commerce",
       /** "\n" breaks the title on desktop only, as in Figma. */
       title: "WEBSITES &\nE-COMMERCE",
-      summary: `Marketing sites and online stores designed to convert — then built and launched with developer ${site.partner.shortName}.`,
+      summary: `Marketing sites and online stores designed to convert — handed over dev-ready and checked until they're live.`,
       bestFor: "Brands, companies, retailers and real-estate developers.",
       deliverables: [
         "Sitemap & content structure",
@@ -84,7 +84,6 @@ export const servicesPage = {
         "Cart & checkout UX",
         "Responsive design",
         "CMS-ready layouts",
-        "Development & launch (with partner)",
       ],
       sectors: ["Luxury", "Retail", "F&B", "Real estate"],
       seenIn: [
@@ -119,10 +118,6 @@ export const servicesPage = {
         tone: "dark",
       },
     ],
-    addOn: {
-      label: "+ ADD-ON",
-      body: "Need it built? Add development with my partner to any project — from Figma to live.",
-    },
     notSure: {
       title: "NOT SURE WHAT YOU NEED?",
       body: "Book a free 20-minute call — we'll figure out the right scope together.",
