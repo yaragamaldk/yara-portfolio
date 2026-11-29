@@ -55,7 +55,7 @@ export function ProjectCard({ project, className, priority }: ProjectCardProps) 
           <div
             className={cn(
               "absolute inset-x-2 bottom-1 flex h-16 items-center justify-center gap-1 rounded-2xl bg-accent px-4 py-3",
-              "translate-y-3 opacity-0 transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)]",
+              "translate-y-3 opacity-0 transition-[opacity,transform] duration-700 ease-out-soft",
               "group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
             )}
             aria-hidden

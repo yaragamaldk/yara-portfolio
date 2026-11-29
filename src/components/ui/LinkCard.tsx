@@ -87,17 +87,17 @@ export function LinkCard({
 
         {/* Meta */}
         <div className={cn("flex h-16 shrink-0 items-center justify-between rounded-xl px-6", cardMotion, metaRise)}>
-          <span className="type-label-s text-fg transition-colors duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)] group-hover:text-accent group-focus-visible:text-accent">
+          <span className="type-label-s text-fg transition-colors duration-[900ms] ease-[cubic-bezier(0.45,0,0.15,1)] group-hover:text-accent group-focus-visible:text-accent">
             {cta}
           </span>
-          <span className="relative size-5 transition-transform duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5">
+          <span className="relative size-5 transition-transform duration-500 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5">
             <Icon
               src={icons.diagonalArrow20Light}
-              className="absolute inset-0 transition-opacity duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)] group-hover:opacity-0 group-focus-visible:opacity-0"
+              className="absolute inset-0 transition-opacity duration-500 ease-out-soft group-hover:opacity-0 group-focus-visible:opacity-0"
             />
             <Icon
               src={icons.diagonalArrow20Accent}
-              className="absolute inset-0 opacity-0 transition-opacity duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100"
+              className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out-soft group-hover:opacity-100 group-focus-visible:opacity-100"
             />
           </span>
         </div>

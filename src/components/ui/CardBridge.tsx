@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 /** One curve and duration for every moving part of a card hover, so it reads as one motion. */
 export const cardMotion =
-  "transition-[transform,border-radius,opacity] duration-[800ms] ease-[cubic-bezier(0.45,0,0.2,1)]";
+  "transition-[transform,border-radius,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /** Hover/focus state helpers for the parts that move with the card. */
 export const metaRise = "group-hover:-translate-y-2 group-focus-visible:-translate-y-2";
@@ -17,7 +17,7 @@ type CardBridgeProps = {
  * The surface behind a two-part card (shell above, meta bar below). On hover the meta bar
  * glides up into the shell and the corners where they meet square off, so the two pieces
  * merge into one card, which lifts a little on a soft shadow. Transforms only (GPU), one
- * slow ease-in-out (it starts and stops gently, both ways). The card's own blocks stay transparent; the meta content uses `metaRise`.
+ * long ease-out. The card's own blocks stay transparent; the meta content uses `metaRise`.
  */
 export function CardBridge({ metaClassName }: CardBridgeProps) {
   return (
